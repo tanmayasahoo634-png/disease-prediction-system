@@ -1,0 +1,7 @@
+fever,headache,cough,fatigue,vomiting,disease
+1,1,1,1,0,Flu
+1,1,0,1,0,Cold
+0,1,0,1,0,Migraine
+1,0,1,1,1,Dengue
+1,1,1,0,1,Typhoid
+0,0,0,1,0,Healthy

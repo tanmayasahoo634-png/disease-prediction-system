@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Health Predict</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-stethoscope"></i>
+                <h2>Health Predict</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('home') }}" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="{{ url_for('login') }}" class="nav-item">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Login</span>
+                </a>
+                <a href="{{ url_for('register') }}" class="nav-item active">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Register</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-area">
+                <!-- Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %}
+                <div class="messages-container">
+                    {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        <i class="fas fa-info-circle"></i> {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %} {% endwith %}
+
+                <!-- Register Form -->
+                <div class="auth-container">
+                    <div class="auth-card">
+                        <div class="auth-header">
+                            <i class="fas fa-user-plus"></i>
+                            <h2>Join Health Predict</h2>
+                            <p>Create your account to start predicting diseases with AI</p>
+                        </div>
+
+                        <form method="POST" action="{{ url_for('register') }}" class="auth-form">
+                            {{ form.hidden_tag() }}
+
+                            <div class="form-group">
+                                <label for="name" class="form-label">
+                                    <i class="fas fa-user"></i> Full Name
+                                </label> {{ form.name(class="form-input", placeholder="Enter your full name") }} {% if form.name.errors %}
+                                <div class="form-error">
+                                    {% for error in form.name.errors %}
+                                    <span>{{ error }}</span> {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope"></i> Email Address
+                                </label> {{ form.email(class="form-input", placeholder="Enter your email") }} {% if form.email.errors %}
+                                <div class="form-error">
+                                    {% for error in form.email.errors %}
+                                    <span>{{ error }}</span> {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password" class="form-label">
+                                    <i class="fas fa-lock"></i> Password
+                                </label> {{ form.password(class="form-input", placeholder="Create a password (min 6 characters)", type="password") }} {% if form.password.errors %}
+                                <div class="form-error">
+                                    {% for error in form.password.errors %}
+                                    <span>{{ error }}</span> {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirm_password" class="form-label">
+                                    <i class="fas fa-lock"></i> Confirm Password
+                                </label> {{ form.confirm_password(class="form-input", placeholder="Confirm your password", type="password") }} {% if form.confirm_password.errors %}
+                                <div class="form-error">
+                                    {% for error in form.confirm_password.errors %}
+                                    <span>{{ error }}</span> {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="form-actions">
+                                {{ form.submit(class="auth-button") }}
+                            </div>
+                        </form>
+
+                        <div class="auth-footer">
+                            <p>Already have an account? <a href="{{ url_for('login') }}" class="auth-link">Sign in here</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
+</body>
+
+</html>
